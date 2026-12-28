@@ -1,6 +1,6 @@
-import{readdirSync,readFileSync,writeFileSync}from'node:fs';
-const f=readdirSync('/input')[0];
-const t=readFileSync('/input/'+f,'utf8');
-let o='';
-if(t){const l=t.split('\n');if(t.endsWith('\n'))l.pop();o=l.map(s=>[...s].reverse().join('')).join('\n')+'\n';}
-writeFileSync('/output/'+f.replace(/\.in$/,'.out'),o);
+import{readdirSync as ls,readFileSync as rd,writeFileSync as wr}from'node:fs';
+const name=ls('/input')[0];
+const body=rd('/input/'+name,'utf8');
+const rows=body?body.replace(/\n$/,'').split('\n'):[];
+const flipped=rows.map(row=>Array.from(row).reverse().join(''));
+wr('/output/'+name.replace(/\.in$/,'.out'),flipped.length?flipped.join('\n')+'\n':'');
