@@ -1,1 +1,0 @@
-process.stdout.write(require('fs').readFileSync(0,'utf8').split`\n`.map(l=>[...l].reverse().join``).join`\n`)
